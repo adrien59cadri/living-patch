@@ -18,7 +18,7 @@ import { timelineOf } from './timeline';
 import { MOVE_LETTERS as LETTERS, moveNeedsId } from './moveTypes';
 
 /** All it takes to play a game again exactly: a game has no luck beyond its seed. */
-export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; help?: Help; campaignId?: string; campaignKnownAtStart?: CampaignWork[]; moves: Move[] }
+export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; help?: Help; campaignId?: string; campaignKnownAtStart?: CampaignWork[]; skirmishTools?: CampaignWork[]; moves: Move[] }
 
 const MARK = 'Replay code: ';
 
@@ -42,7 +42,7 @@ export function shorten(board: Board, { moves, ...code }: GameCode): string {
     return LETTERS[move.type] + at;
   }).join('').replace(/e{2,}/g, ends => `e${ends.length}`);
   const help = code.help ? [code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(','), code.help.stock?.join(',') ?? '', code.help.brought?.join(',') ?? '', writeGivers(code.help)].join('+').replace(/\+{1,3}$/, '') : '';
-  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? LONG_RULES}/${words}${code.help || code.campaignId ? `/${help}` : ''}${code.campaignId ? `/k${code.campaignId}+${(code.campaignKnownAtStart ?? []).join(',')}` : ''}`;
+  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? LONG_RULES}/${words}${code.help || code.campaignId || code.skirmishTools ? `/${help}` : ''}${code.campaignId ? `/k${code.campaignId}+${(code.campaignKnownAtStart ?? []).join(',')}` : ''}${code.skirmishTools ? `/s${code.skirmishTools.join(',')}` : ''}`;
 }
 
 const helpIn = (text: string): Help => {
@@ -60,8 +60,10 @@ export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'
   if (extra !== undefined || words === undefined || (words && !/^[a-zA-Z][a-zA-Z0-9]*$/.test(words))) return null;
   const [campaignId, work, extraKnown] = known?.startsWith('k') ? known.slice(1).split('+') : [];
   const campaignKnownAtStart = work?.split(',').filter(Boolean);
-  if (known !== undefined && (!campaignId || !/^[a-z0-9_-]+$/.test(campaignId) || !campaignKnownAtStart || extraKnown !== undefined || !campaignKnownAtStart.every(isCampaignWork))) return null;
-  const code = { place, mode: mode as Mode, seed, rules: Number(rules), ...(from && { help: helpIn(from) }), ...(campaignId && campaignKnownAtStart && { campaignId, campaignKnownAtStart: campaignKnownAtStart.filter(isCampaignWork) }) };
+  const snapshot = known?.startsWith('s') ? known.slice(1).split(',').filter(Boolean) : undefined;
+  if (snapshot && !snapshot.every(isCampaignWork)) return null;
+  if (known !== undefined && !snapshot && (!campaignId || !/^[a-z0-9_-]+$/.test(campaignId) || !campaignKnownAtStart || extraKnown !== undefined || !campaignKnownAtStart.every(isCampaignWork))) return null;
+  const code = { place, mode: mode as Mode, seed, rules: Number(rules), ...(from && { help: helpIn(from) }), ...(snapshot && { skirmishTools: snapshot.filter(isCampaignWork) }), ...(campaignId && campaignKnownAtStart && { campaignId, campaignKnownAtStart: campaignKnownAtStart.filter(isCampaignWork) }) };
   const board = boardFor(code);
   if (!board) return null;
   let state = startGame(board);

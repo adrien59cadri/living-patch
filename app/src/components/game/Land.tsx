@@ -1,3 +1,4 @@
+import { skirmishBlock, isActionId } from '../../lib/campaignWork';
 import { margin } from '../../lib/fishing';
 import { closure, meadowLife, thirds } from '../../lib/storyMeadow';
 import { fieldJob, SETBACKS } from '../../lib/setbacks';
@@ -106,7 +107,7 @@ function animalTiles(board: Board, state: GameState, dies: string[]): Tile[] {
       state.isHunted ? 'Yearly hunt arranged' : null,
       hasFawnHunter(board, state.patch) ? 'Fawns get eaten here, so the herd grows half as fast' : null,
       // Say what is coming, or its absence looks like a fault
-      !board.campaignTools && board.chapters && !state.isHunted && priceOf(board, state, { type: 'hunt' }) === null ? 'You can arrange a yearly hunt from chapter 2' : null,
+      !board.campaignTools && !skirmishBlock(board, 'hunt') && board.chapters && !state.isHunted && priceOf(board, state, { type: 'hunt' }) === null ? 'You can arrange a yearly hunt from chapter 2' : null,
     ].filter(Boolean).join('. ') || undefined,
     text: isWalled(state) || state.long?.hasDeerFence ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${biteOf(board)} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
       : appetiteOf(state.herd, board) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
@@ -612,7 +613,7 @@ function renderTileRow(board: Board, state: GameState, learned: LearnId[], onMov
           {profile && <LandProfile board={board} state={state} />}
           <span className={lesson === 'flood' || key === 'rotation' || key === 'fishing' ? 'block' : 'line-clamp-2'}>{text}</span>
           {note && <span className="font-semibold">{note}</span>}
-          {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
+          {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || skirmishBlock(board, a.id) || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
             <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
               🔒 {a.id === 'crew' ? 'Train them to pull weeds' : a.name} · {a.cost} effort, {a.when!.toLowerCase()}
             </span>
@@ -633,7 +634,7 @@ function renderTileRow(board: Board, state: GameState, learned: LearnId[], onMov
           </select>
         </label>
       );
-      const available = board.campaignTools ? actions.filter(action => priceOf(board, state, action.move) !== null) : actions;
+      const available = board.campaignTools ? actions.filter(action => priceOf(board, state, action.move) !== null) : actions.filter(({ move }) => !isActionId(move.type) || !skirmishBlock(board, move.type));
       if (available.length === 0) return <div key={key} className={look}>{words}{choice}</div>;
       return (
         <div key={key} className={look}>

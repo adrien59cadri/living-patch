@@ -33,7 +33,7 @@ export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGam
   if (!saved) return null;
   const rules = saved.rules;
   const board = isWild ? wildGameIn(deck, species, symbiosis, saved.seed, rules, saved.help)
-    : longGameIn(deck, species, symbiosis, saved.seed, rules, saved.help);
+    : longGameIn(deck, species, symbiosis, saved.seed, rules, saved.help, saved.skirmishTools);
   const line = board && timelineOf(board, saved.moves);
   return line ? { deck, board, state: stateAt(line) } : null;
 }

@@ -37,9 +37,9 @@ export function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
 export const startOf = (deck: Deck, seed: string): Start | undefined => deck.starts?.find(s => seed.endsWith(`~${s.id}`));
 
 /** A game without an end, played with more of the deck. Since rules 21 it stands alone, so no stream or road leads out of it */
-export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, help?: Help): Board | null {
+export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, help?: Help, skirmishTools?: Board['skirmishTools']): Board | null {
   const board = endlessGameIn(deck, species, symbiosis, seed, rules, help);
-  return board && { ...board, opens: undefined, roads: undefined, standsAlone: true };
+  return board && { ...board, opens: undefined, roads: undefined, standsAlone: true, ...(skirmishTools && { skirmishTools }) };
 }
 
 function endlessGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules: number, help?: Help): Board | null {

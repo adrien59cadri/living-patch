@@ -20,6 +20,9 @@ interface Progress {
   /** The patch on screen */
   seed: string;
   moves: Record<string, Move[]>;
+  /** Same place-qualified keys as moves. Null means an older unrestricted game. */
+  practiceByBoard?: Record<string, CampaignWork[] | null>;
+  practiceTools?: CampaignWork[]; // Earlier single snapshot
 }
 
 function read(key: string): Record<string, unknown> {
@@ -116,8 +119,23 @@ export function hasResetDay(day: string, seed: string): boolean {
   }
 }
 
-export function saveSeed(day: string, seed: string) {
-  write(PROGRESS_KEY, { ...readProgress(day), seed });
+export function practiceTools(day: string, boardSeed: string, current: CampaignWork[], resuming: boolean) {
+  const progress = readProgress(day);
+  const tools = progress.practiceByBoard?.[boardSeed];
+  if (tools === null) return undefined;
+  if (validTools(tools)) return tools;
+  // Old saves have no per-board snapshot. Preserve played boards and the
+  // last open Practice board even if it has no moves yet.
+  if (Object.hasOwn(progress.moves, boardSeed) || (!progress.practiceByBoard && resuming)) {
+    return validTools(progress.practiceTools) ? progress.practiceTools : undefined;
+  }
+  return current;
+}
+
+export function saveSeed(day: string, seed: string, boardSeed: string, tools?: CampaignWork[]) {
+  const progress = readProgress(day);
+  const previous = seed === progress.seed ? progress.practiceByBoard : {};
+  write(PROGRESS_KEY, { ...progress, seed, practiceByBoard: { ...previous, [boardSeed]: tools ?? null } });
 }
 
 export function saveMoves(day: string, seed: string, moves: Move[]) {
@@ -170,6 +188,7 @@ export interface LongGame {
   help?: Help;
   /** Knowledge saved when a story-campaign patch first began */
   campaignKnownAtStart?: CampaignWork[];
+  skirmishTools?: CampaignWork[];
 }
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
 export const newSeed = (start?: string, isSlow = false, level: Level = 'usual') => `${isSlow ? SLOW_SEED : 'long-'}${levelMark(level)}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
@@ -177,9 +196,13 @@ const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best
 const movesReadable = (moves: unknown): moves is Move[] => Array.isArray(moves) &&
   moves.every(move => move && typeof move === 'object' && typeof move.type === 'string');
 
+export const validTools = (value: unknown): value is CampaignWork[] =>
+  Array.isArray(value) && value.every(id => CAMPAIGN_WORK.some(work => work === id));
+
 export const readLong = (place: string): LongGame | null => {
   const game = longGames()[place]?.game;
-  return game && playable(game.rules) && typeof game.seed === 'string' && movesReadable(game.moves) ? game : null;
+  return game && playable(game.rules) && typeof game.seed === 'string' && movesReadable(game.moves)
+    && (game.skirmishTools === undefined || validTools(game.skirmishTools)) ? game : null;
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened, ladders and corridors made by games that are gone, and what the player has learned */
