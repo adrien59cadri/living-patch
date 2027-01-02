@@ -49,8 +49,10 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
+| 204 | [Pull weeds before volunteers arrive](#204-pull-weeds-before-volunteers-arrive) | Rules | Medium | 1 | Open |
 | 202 | [The campaign map shows how places connect](#202-the-campaign-map-shows-how-places-connect) | App | Medium | 1 | Open |
 | 203 | [A field guide in themed sections](#203-a-field-guide-in-themed-sections) | App, text | Large | 1 | Open |
+| 205 | [Plan level 2, the coast](#205-plan-level-2-the-coast) | Research, design | Large | 2 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
@@ -563,3 +565,24 @@ The landscape drawing becomes the only one: remove the chooser and the other dra
 - Take facts from `docs/knowledge/` and the sheets, each with its source. Say which are game rules.
 
 **Done when** each theme reads well on a Pixel 10 screen and a laptop, every goal with a how-to links to its topic, sources pass `check:online`, and the pull request has pictures.
+
+## 204. Pull weeds before volunteers arrive
+
+**Reported by the player** (January 2027): the first level cannot be started fairly. Let them come gives 2 effort a turn, a patch starts with 5 and volunteers cost 6, and pulling a weed waits for volunteers. The invasive plants take the trees before the player can act.
+
+**Decided by the player:** a weed can always be pulled by hand, for effort, without volunteers. Effort is the only limit.
+
+- Remove the volunteer requirement from pulling weeds in every campaign patch. Other work keeps its requirements, and training volunteers still needs them.
+- New rules number. Campaign saves may be discarded; other saves play back the same.
+- Update [the story campaign](story-campaign.md#what-people-can-do), How to play, and the goal help that says to invite volunteers first.
+- Re-run the first level's balance trial, both upstream orders, and report the opening turns.
+
+**Done when** a new game can pull a weed on turn 1, tests cover it, the balance report is in the pull request and `npm run parity` passes.
+
+## 205. Plan level 2, the coast
+
+The player's design is in the [walk notes](notes/2026-12-30-walk.md#level-2-the-coast): a harbor with an oyster reef and polluted water, tidal pools, a beach and the river above them, with the reef protecting river and coast from flooding. Use the notes' technology-tree additions.
+
+Write a plan, build nothing: the patches and their order, each one's problem, goals, species, actions and unlocks, how they connect, which places and pollution research (task 98) already apply, what is unsourced, and what the game cannot do yet. List the open questions for the player, including those at the end of the notes.
+
+**Done when** the plan is in `docs/story-campaign.md`, facts have sources, and the player can answer its questions.
